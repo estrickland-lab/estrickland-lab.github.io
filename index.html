@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Elizabeth Strickland's professional computer science ePortfolio.">
   <title>Elizabeth Strickland | Computer Science Portfolio</title>
+
   <style>
     :root {
       color-scheme: light dark;
@@ -65,6 +66,7 @@
     nav .links {
       display: flex;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     a:hover { text-decoration: underline; }
@@ -110,6 +112,44 @@
 
     .card p { color: var(--muted); }
 
+    .artifact {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .artifact h3 {
+      margin-top: 0;
+    }
+
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .download-link {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 600;
+    }
+
+    .download-link:hover {
+      background: var(--accent);
+      color: var(--surface);
+      text-decoration: none;
+    }
+
+    .artifact-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       color: var(--muted);
@@ -118,27 +158,36 @@
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <nav class="container">
       <strong>Elizabeth Strickland</strong>
+
       <div class="links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#code-review">Code Review</a>
+        <a href="#enhancements">Enhancements</a>
         <a href="https://github.com/estrickland-lab">GitHub</a>
       </div>
     </nav>
   </header>
 
   <main class="container">
+
     <section id="about">
       <p class="eyebrow">Computer Science ePortfolio</p>
+
       <h1>Hello, I'm Elizabeth.</h1>
+
       <p class="intro">
         I am a Computer Science student at Southern New
         Hampshire University with interests in data analytics,
         database management, and software development.
       </p>
+
       <p class="intro">
         This portfolio showcases my technical skills,
         academic projects, and professional growth as I
@@ -147,7 +196,9 @@
     </section>
 
     <section id="projects">
+
       <h2>Capstone Project</h2>
+
       <p>
         For CS-499, I am enhancing my Personal Library Tracker,
         an Android application originally developed in CS-360.
@@ -155,43 +206,46 @@
       </p>
 
       <div class="grid">
+
         <article class="card">
           <h3>Software Engineering</h3>
+
           <p>
             Improving application architecture, navigation,
             maintainability, and user experience.
           </p>
+
+          <a href="#enhancement-one">View Enhancement One</a>
         </article>
 
         <article class="card">
-          <h3>Algorithms & Data Structures</h3>
+          <h3>Algorithms &amp; Data Structures</h3>
+
           <p>
             Developing search, sorting, filtering, and
             duplicate-detection functionality.
           </p>
+
+          <p class="artifact-note">Publication forthcoming.</p>
         </article>
 
         <article class="card">
           <h3>Databases</h3>
+
           <p>
             Enhancing SQLite database design, security,
             data integrity, and information management.
           </p>
+
+          <p class="artifact-note">Publication forthcoming.</p>
         </article>
+
       </div>
+
     </section>
 
-    <section>
-      <h2>Portfolio Development</h2>
-      <p>
-        This ePortfolio is being developed throughout the
-        CS-499 Computer Science Capstone course. Original
-        artifacts, enhanced code, technical narratives, and
-        a professional self-assessment will be added as
-        the project progresses.
-      </p>
-      
     <section id="code-review">
+
       <h2>CS-499 Code Review</h2>
 
       <p>
@@ -204,6 +258,7 @@
 
       <div style="position:relative; width:100%;
               aspect-ratio:16/9; margin-top:20px;">
+
         <iframe
           src="https://www.youtube.com/embed/h79Ij8YjbSo"
           title="CS-499 Code Review - Elizabeth Strickland"
@@ -211,6 +266,7 @@
                  border-radius:12px;"
           allowfullscreen>
         </iframe>
+
       </div>
 
       <p>
@@ -219,9 +275,122 @@
           Watch on YouTube
         </a>
       </p>
-    </section>
 
     </section>
+
+    <section id="enhancements">
+
+      <h2>Capstone Enhancements</h2>
+
+      <article class="artifact" id="enhancement-one">
+
+        <p class="eyebrow">Enhancement One</p>
+
+        <h3>Software Design and Engineering</h3>
+
+        <p>
+          This enhancement focuses on improving the usability,
+          maintainability, and organization of my Personal
+          Library Tracker Android application.
+        </p>
+
+        <p>
+          The original application was redesigned to provide
+          a more intuitive interface through individual book
+          cards, genre-based visual elements, multiple-format
+          selection, separate Library and Wishlist views,
+          bottom navigation, and a Home dashboard.
+        </p>
+
+        <h4>Key Improvements</h4>
+
+        <ul>
+          <li>
+            Redesigned the original horizontally scrolling
+            inventory table into individual book cards.
+          </li>
+
+          <li>
+            Introduced genre-based colors and icons.
+          </li>
+
+          <li>
+            Implemented controlled genre selection and
+            multiple owned-format selection.
+          </li>
+
+          <li>
+            Separated Wishlist records from the main library.
+          </li>
+
+          <li>
+            Implemented bottom navigation and a Home dashboard.
+          </li>
+
+          <li>
+            Created a separate BookAppearance class to improve
+            code organization and maintainability.
+          </li>
+        </ul>
+
+        <h4>Demonstrated Skills</h4>
+
+        <p>
+          Java, Android Studio, XML interface design, software
+          refactoring, separation of concerns, debugging,
+          application testing, and user-centered design.
+        </p>
+
+        <h4>Course Outcome Alignment</h4>
+
+        <p>
+          This enhancement demonstrates progress toward
+          Course Outcomes Two, Three, and Four through
+          professional technical communication, evaluation
+          of computing solutions, and the implementation of
+          practical software engineering improvements.
+        </p>
+
+        <div class="artifact-links">
+
+          <a class="download-link"
+             href="PersonalLibraryTrackerMilestone3.zip"
+             download>
+            Download Source Code (.zip)
+          </a>
+
+          <a class="download-link"
+             href="CS%20499%20Milestone%20Two.docx"
+             download>
+            Download Enhancement Narrative (.docx)
+          </a>
+
+        </div>
+
+        <p class="artifact-note">
+          Personal Library Tracker |
+          CS-499 Computer Science Capstone |
+          November 2026
+        </p>
+
+      </article>
+
+    </section>
+
+    <section id="portfolio-development">
+
+      <h2>Portfolio Development</h2>
+
+      <p>
+        This ePortfolio is being developed throughout the
+        CS-499 Computer Science Capstone course. Additional
+        enhanced artifacts, technical narratives, and a
+        professional self-assessment will be added as the
+        project progresses.
+      </p>
+
+    </section>
+
   </main>
 
   <footer>
@@ -230,5 +399,6 @@
       Computer Science ePortfolio.
     </div>
   </footer>
+
 </body>
 </html>

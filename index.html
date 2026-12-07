@@ -150,11 +150,64 @@
       font-size: 14px;
     }
 
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .performance-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .performance-table th,
+    .performance-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .performance-table th:first-child,
+    .performance-table td:first-child {
+      text-align: left;
+    }
+
+    .evidence-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       color: var(--muted);
       padding: 25px 0;
       font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .artifact {
+        padding: 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .download-link {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -226,7 +279,7 @@
             duplicate-detection functionality.
           </p>
 
-          <p class="artifact-note">Publication forthcoming.</p>
+          <a href="#enhancement-two">View Enhancement Two</a>
         </article>
 
         <article class="card">
@@ -281,6 +334,8 @@
     <section id="enhancements">
 
       <h2>Capstone Enhancements</h2>
+
+      <!-- ENHANCEMENT ONE -->
 
       <article class="artifact" id="enhancement-one">
 
@@ -375,6 +430,298 @@
 
       </article>
 
+      <!-- ENHANCEMENT TWO -->
+
+      <article class="artifact" id="enhancement-two">
+
+        <p class="eyebrow">Enhancement Two</p>
+
+        <h3>Algorithms and Data Structures</h3>
+
+        <p>
+          This enhancement focuses on improving the functionality,
+          efficiency, and usability of my Personal Library Tracker
+          through practical applications of algorithms and data
+          structures.
+        </p>
+
+        <p>
+          The application was enhanced with searching, filtering,
+          sorting, and duplicate-detection capabilities. These
+          improvements allow users to organize and manage their
+          personal book collections more efficiently.
+        </p>
+
+        <h4>Key Improvements</h4>
+
+        <ul>
+          <li>
+            Implemented title and author searching.
+          </li>
+
+          <li>
+            Added filtering by reading status, genre,
+            and owned format.
+          </li>
+
+          <li>
+            Implemented ascending and descending alphabetical
+            sorting by title and author.
+          </li>
+
+          <li>
+            Developed normalized title and author duplicate
+            detection.
+          </li>
+
+          <li>
+            Implemented Wishlist-to-Library transfers without
+            creating duplicate records.
+          </li>
+
+          <li>
+            Created a dedicated BookAlgorithms class to
+            improve separation of concerns and maintainability.
+          </li>
+
+          <li>
+            Designed a collapsible Filters &amp; Sort menu
+            to improve usability.
+          </li>
+
+          <li>
+            Evaluated algorithm efficiency through automated
+            testing and performance benchmarking.
+          </li>
+        </ul>
+
+        <h4>Demonstrated Skills</h4>
+
+        <p>
+          Java, ArrayList data structures, linear searching,
+          comparator-based sorting, data normalization,
+          time complexity analysis, JUnit, Android instrumentation
+          testing, performance benchmarking, and algorithm
+          evaluation.
+        </p>
+
+        <h4>Algorithm Design and Trade-Offs</h4>
+
+        <p>
+          Searching and filtering use linear traversal with
+          a theoretical time complexity of O(n), while
+          comparator-based sorting generally requires
+          O(n log n) time.
+        </p>
+
+        <p>
+          Duplicate detection compares normalized book titles
+          and authors, allowing books with identical titles
+          but different authors to remain separate records.
+          Duplicate identification is independent of the
+          book's owned formats.
+        </p>
+
+        <p>
+          Author sorting uses stored author names rather than
+          attempting to automatically identify surnames.
+          This approach provides consistent results without
+          making assumptions about compound surnames,
+          pseudonyms, or cultural naming conventions.
+        </p>
+
+        <h4>Testing and Validation</h4>
+
+        <p>
+          Following instructor feedback, I expanded the automated
+          testing suite to evaluate standard operations and edge
+          cases, including empty collections, capitalization
+          differences, whitespace, similar titles and authors,
+          duplicate records, and sorting consistency.
+        </p>
+
+        <p>
+          All 32 automated algorithm tests passed with no
+          failures or skipped tests on November 29, 2026.
+        </p>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>32/32</h3>
+            <p>Automated algorithm tests passed</p>
+          </article>
+
+          <article class="card">
+            <h3>100%</h3>
+            <p>Automated test success rate</p>
+          </article>
+
+          <article class="card">
+            <h3>100,000</h3>
+            <p>Records in the largest performance benchmark</p>
+          </article>
+
+        </div>
+
+        <h4>Algorithm Performance Evaluation</h4>
+
+        <p>
+          Performance benchmarks were conducted using collections
+          containing 100, 1,000, 10,000, and 100,000 book records
+          to evaluate how searching, filtering, and sorting
+          operations perform as collection sizes increase.
+        </p>
+
+        <div class="table-wrapper">
+
+          <table class="performance-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Books</th>
+                <th scope="col">Search (ms)</th>
+                <th scope="col">Filter (ms)</th>
+                <th scope="col">Sort (ms)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>100</td>
+                <td>3.903</td>
+                <td>5.409</td>
+                <td>6.644</td>
+              </tr>
+
+              <tr>
+                <td>1,000</td>
+                <td>32.549</td>
+                <td>7.160</td>
+                <td>11.652</td>
+              </tr>
+
+              <tr>
+                <td>10,000</td>
+                <td>34.718</td>
+                <td>113.719</td>
+                <td>196.470</td>
+              </tr>
+
+              <tr>
+                <td>100,000</td>
+                <td>298.998</td>
+                <td>1,160.379</td>
+                <td>2,098.619</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="artifact-note">
+          Execution times were measured in milliseconds using
+          the Android Studio Medium Phone API 36.1 emulator
+          on November 29, 2026.
+        </p>
+
+        <p>
+          The results demonstrate that execution times generally
+          increase as collection sizes grow. Sorting exhibited
+          the largest increase at higher record counts.
+          These measurements provide practical evidence of
+          algorithm performance and identify opportunities
+          for future optimization, although they do not
+          independently establish theoretical time complexity.
+        </p>
+
+        <h4>Course Outcome Alignment</h4>
+
+        <p>
+          This enhancement demonstrates progress toward Course
+          Outcomes Two, Three, and Four through professional
+          technical communication, the design and evaluation of
+          algorithmic solutions, consideration of computational
+          trade-offs, and the implementation of computing techniques
+          that deliver practical value to users.
+        </p>
+
+        <h4>Source Code and Documentation</h4>
+
+        <div class="artifact-links">
+
+          <a class="download-link"
+             href="PersonalLibraryTracker_CS499_Original_Source.zip"
+             download>
+            Download Original Source Code (.zip)
+          </a>
+
+          <a class="download-link"
+             href="PersonalLibraryTracker_Enhancement_Two.zip"
+             download>
+            Download Enhanced Source Code (.zip)
+          </a>
+
+          <a class="download-link"
+             href="Enhancement_Two_Narrative.docx"
+             download>
+            Download Enhancement Narrative (.docx)
+          </a>
+
+        </div>
+
+        <p class="artifact-note">
+          The enhanced source archive contains the cumulative
+          application improvements, including the expanded
+          algorithm testing completed during Module Five
+          and subsequent database enhancements. The archive
+          excludes generated build files and local development
+          configuration.
+        </p>
+
+        <h4>Testing Evidence</h4>
+
+        <p>
+          <strong>Automated Algorithm Test Results</strong>
+        </p>
+
+        <a href="Algorithm_Automated_Test_Results.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Algorithm_Automated_Test_Results.png"
+               alt="Android Studio showing 32 successful automated algorithm tests with no failures or skipped tests."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Algorithm Performance Benchmark Results</strong>
+        </p>
+
+        <a href="Algorithm_Performance_Benchmark_Results.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Algorithm_Performance_Benchmark_Results.png"
+               alt="Android Studio Logcat displaying search, filter, and sorting benchmark results for collections containing up to 100,000 books."
+               loading="lazy">
+
+        </a>
+
+        <p class="artifact-note">
+          Select either screenshot to view the full-size image.
+        </p>
+
+        <p class="artifact-note">
+          Personal Library Tracker |
+          CS-499 Computer Science Capstone |
+          November–December 2026
+        </p>
+
+      </article>
+
     </section>
 
     <section id="portfolio-development">
@@ -383,10 +730,12 @@
 
       <p>
         This ePortfolio is being developed throughout the
-        CS-499 Computer Science Capstone course. Additional
-        enhanced artifacts, technical narratives, and a
-        professional self-assessment will be added as the
-        project progresses.
+        CS-499 Computer Science Capstone course. The software
+        design and engineering and algorithms and data
+        structures enhancements are now available. The
+        database enhancement, accompanying technical
+        narrative, and professional self-assessment
+        will be added as the project progresses.
       </p>
 
     </section>

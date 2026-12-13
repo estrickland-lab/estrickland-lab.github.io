@@ -253,9 +253,9 @@
       <h2>Capstone Project</h2>
 
       <p>
-        For CS-499, I am enhancing my Personal Library Tracker,
+        For CS-499, I enhanced my Personal Library Tracker,
         an Android application originally developed in CS-360.
-        My work focuses on three areas of computer science:
+        My work encompasses three areas of computer science:
       </p>
 
       <div class="grid">
@@ -290,7 +290,7 @@
             data integrity, and information management.
           </p>
 
-          <p class="artifact-note">Publication forthcoming.</p>
+          <a href="#enhancement-three">View Enhancement Three</a>
         </article>
 
       </div>
@@ -722,6 +722,652 @@
 
       </article>
 
+      <!-- ENHANCEMENT THREE -->
+
+      <article class="artifact" id="enhancement-three">
+
+        <p class="eyebrow">Enhancement Three</p>
+
+        <h3>Databases</h3>
+
+        <p>
+          This enhancement focuses on improving the database
+          architecture, security, reliability, and analytical
+          capabilities of my Personal Library Tracker Android
+          application.
+        </p>
+
+        <p>
+          The original SQLite implementation contained structural
+          and security limitations, including plaintext password
+          storage, multiple book formats stored within a single
+          text field in the earlier enhanced application, an
+          obsolete quantity column, limited relational constraints,
+          and a destructive database upgrade process.
+        </p>
+
+        <p>
+          I redesigned the database to establish a more secure,
+          normalized, and maintainable foundation for continued
+          application development while preserving existing user
+          accounts and book records through sequential migrations.
+        </p>
+
+        <h4>Key Improvements</h4>
+
+        <ul>
+          <li>
+            Normalized the database by creating a separate
+            book_formats table with a one-to-many relationship
+            between books and their owned formats.
+          </li>
+
+          <li>
+            Implemented composite primary keys, foreign key
+            constraints, and cascading deletion to maintain
+            relational integrity.
+          </li>
+
+          <li>
+            Developed sequential, nondestructive database
+            migrations from Version 1 through Version 4.
+          </li>
+
+          <li>
+            Removed the obsolete quantity column and introduced
+            an optional Edition Notes field.
+          </li>
+
+          <li>
+            Replaced plaintext password storage with
+            PBKDF2-HMAC-SHA256 password hashing.
+          </li>
+
+          <li>
+            Implemented 600,000 hashing iterations, randomly
+            generated 128-bit salts, and 256-bit derived hashes.
+          </li>
+
+          <li>
+            Strengthened account isolation through
+            username-specific database operations.
+          </li>
+
+          <li>
+            Used parameterized queries, input validation,
+            database indexing, and transactions.
+          </li>
+
+          <li>
+            Implemented SQL aggregate queries to calculate
+            library statistics directly within SQLite.
+          </li>
+
+          <li>
+            Developed automated database instrumentation tests
+            and conducted authentication and migration
+            performance benchmarking.
+          </li>
+        </ul>
+
+        <h4>Demonstrated Skills</h4>
+
+        <p>
+          Java, SQLite, SQL, relational database design,
+          database normalization, primary and foreign keys,
+          database indexing, data migration, transaction
+          management, aggregate queries, secure authentication,
+          password hashing, JUnit, Android instrumentation
+          testing, and performance analysis.
+        </p>
+
+        <h4>Relational Database Design</h4>
+
+        <p>
+          The enhanced database contains three principal tables:
+          users, books, and book_formats. Separating owned book
+          formats into individual related records eliminates
+          the need to store multiple values within a single
+          comma-separated text field.
+        </p>
+
+        <p>
+          The book_formats table uses a composite primary key
+          consisting of the book identifier and format.
+          This prevents duplicate format records. Foreign key
+          constraints and cascading deletion help ensure that
+          format records remain associated with valid books.
+        </p>
+
+        <p>
+          SQL operations including COUNT, CASE, EXISTS,
+          GROUP BY, and JOIN support the calculation of
+          library statistics. The queries distinguish individual
+          book titles from their associated formats, preventing
+          titles with multiple owned formats from being counted
+          more than once in book totals.
+        </p>
+
+        <h4>Security and Authentication</h4>
+
+        <p>
+          The original application stored user passwords as
+          plaintext. To address this vulnerability, I developed
+          a dedicated PasswordHelper class that derives salted
+          password hashes using PBKDF2-HMAC-SHA256.
+        </p>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>600,000</h3>
+            <p>Password hashing iterations</p>
+          </article>
+
+          <article class="card">
+            <h3>128-bit</h3>
+            <p>Randomly generated password salts</p>
+          </article>
+
+          <article class="card">
+            <h3>256-bit</h3>
+            <p>Derived password hashes</p>
+          </article>
+
+        </div>
+
+        <p>
+          Existing plaintext passwords are converted to salted
+          hashes during the database migration process, and the
+          legacy plaintext password column is removed.
+          Additional safeguards include parameterized queries,
+          account-specific record access, validation, and
+          transaction rollback.
+        </p>
+
+        <h4>Testing and Validation</h4>
+
+        <p>
+          Testing was conducted throughout the development
+          process to evaluate database integrity, account
+          isolation, authentication, format normalization,
+          transaction management, and SQL-generated statistics.
+        </p>
+
+        <p>
+          On November 29, 2026, I successfully completed
+          33 manual database checkpoints, 16 automated database
+          instrumentation tests, and 32 automated algorithm tests.
+          On December 13, 2026, I completed an additional
+          automated authentication and migration benchmark
+          in response to instructor feedback.
+        </p>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>33/33</h3>
+            <p>Manual database checkpoints passed</p>
+          </article>
+
+          <article class="card">
+            <h3>49/49</h3>
+            <p>Automated tests passed</p>
+          </article>
+
+          <article class="card">
+            <h3>82/82</h3>
+            <p>Cumulative successful testing checks</p>
+          </article>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table class="performance-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Testing Category</th>
+                <th scope="col">Total</th>
+                <th scope="col">Passed</th>
+                <th scope="col">Failed</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Manual database checkpoints</td>
+                <td>33</td>
+                <td>33</td>
+                <td>0</td>
+              </tr>
+
+              <tr>
+                <td>Automated database functionality tests</td>
+                <td>16</td>
+                <td>16</td>
+                <td>0</td>
+              </tr>
+
+              <tr>
+                <td>Automated algorithm tests</td>
+                <td>32</td>
+                <td>32</td>
+                <td>0</td>
+              </tr>
+
+              <tr>
+                <td>Authentication and migration benchmark</td>
+                <td>1</td>
+                <td>1</td>
+                <td>0</td>
+              </tr>
+
+              <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>82</strong></td>
+                <td><strong>82</strong></td>
+                <td><strong>0</strong></td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="artifact-note">
+          Results represent cumulative successful checks across
+          documented testing sessions. They do not represent
+          a single consolidated test run or establish the
+          absence of all potential software defects.
+        </p>
+
+        <h4>Authentication and Migration Performance</h4>
+
+        <p>
+          In response to instructor feedback, I developed
+          an additional instrumentation benchmark to quantify
+          the performance trade-offs associated with secure
+          password hashing and historical database migration.
+        </p>
+
+        <p>
+          The benchmark recreated the original database schema
+          and plaintext authentication logic using an isolated
+          test database containing fictional credentials and
+          sample book information. Each authentication method
+          was evaluated using five measured attempts after
+          an initial warm-up attempt.
+        </p>
+
+        <div class="table-wrapper">
+
+          <table class="performance-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Performance Measurement</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Original authentication average</td>
+                <td>0.260 ms</td>
+              </tr>
+
+              <tr>
+                <td>Enhanced authentication average</td>
+                <td>2,749.391 ms</td>
+              </tr>
+
+              <tr>
+                <td>Authentication time difference</td>
+                <td>2,749.131 ms</td>
+              </tr>
+
+              <tr>
+                <td>Authentication slowdown multiplier</td>
+                <td>10,568.89&times;</td>
+              </tr>
+
+              <tr>
+                <td>Version 1 to Version 4 migration</td>
+                <td>2,815.387 ms</td>
+              </tr>
+
+              <tr>
+                <td>Measured attempts per authentication method</td>
+                <td>5</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="artifact-note">
+          Benchmark measurements were collected on
+          December 13, 2026, using the Android Studio
+          Medium Phone API 36.1 emulator. The slowdown
+          multiplier was calculated using unrounded
+          measurements. Migration timing represents one
+          controlled database upgrade.
+        </p>
+
+        <h4>Security and Performance Trade-Offs</h4>
+
+        <p>
+          Enhanced authentication required approximately
+          2.75 seconds in the tested environment, compared
+          with 0.260 milliseconds for the original plaintext
+          authentication method.
+        </p>
+
+        <p>
+          Although the increased execution time is substantial,
+          computationally intensive password hashing is
+          intentionally designed to make password-guessing
+          attacks more expensive.
+        </p>
+
+        <p>
+          Rather than reducing hashing iterations solely to
+          improve responsiveness, a future enhancement will
+          move authentication operations to a background
+          thread and provide a loading indicator. This
+          approach would improve perceived responsiveness
+          without weakening the existing password protection
+          mechanism.
+        </p>
+
+        <h4>Historical Migration Validation</h4>
+
+        <p>
+          The additional benchmark successfully upgraded
+          a controlled Version 1 database containing one
+          user account and one book with two owned formats
+          to Version 4.
+        </p>
+
+        <ul>
+          <li>Version 1 to Version 4 migration: Passed</li>
+          <li>Existing account preservation: Passed</li>
+          <li>Existing book preservation: Passed</li>
+          <li>Book format normalization: Passed</li>
+          <li>Plaintext password column removal: Passed</li>
+          <li>Foreign key integrity: Passed</li>
+          <li>Authentication using migrated credentials: Passed</li>
+          <li>Incorrect password rejection: Passed</li>
+        </ul>
+
+        <h4>Testing Limitations and Future Development</h4>
+
+        <p>
+          The application supports a minimum Android API
+          level of 33 and targets API level 36. Documented
+          instrumentation testing was conducted using the
+          Medium Phone API 36.1 emulator.
+        </p>
+
+        <p>
+          Compatibility with Android 13, Android 14,
+          Android 15, and Android 16 API 36.0 has not been
+          independently validated.
+        </p>
+
+        <p>
+          Historical migration testing included the Version 2
+          to Version 3 migration and the additional Version 1
+          to Version 4 benchmark. Independent tests beginning
+          with existing Version 2 and Version 3 databases
+          and upgrading directly to Version 4 remain necessary
+          to establish broader migration coverage.
+        </p>
+
+        <p>
+          The authentication benchmark used a small,
+          controlled dataset on a single emulator. Results
+          should not be interpreted as representative of
+          all physical Android devices, larger databases,
+          or complete user-interface login experiences.
+          Additional compatibility testing, authentication
+          responsiveness improvements, and security hardening
+          are planned before public application release.
+        </p>
+
+        <h4>Reflection on the Enhancement Process</h4>
+
+        <p>
+          This enhancement reinforced my understanding that
+          database development involves more than storing
+          and retrieving information. It requires careful
+          consideration of relational integrity, security,
+          compatibility, performance, and the preservation
+          of existing records.
+        </p>
+
+        <p>
+          One development challenge occurred during the
+          Version 2 to Version 3 migration when an incorrectly
+          executed SQLite PRAGMA statement caused an
+          authentication failure. Using Android Studio Logcat,
+          I identified and corrected the database execution
+          method, allowing the migration to complete
+          successfully.
+        </p>
+
+        <p>
+          Incorporating instructor feedback into the final
+          enhancement also demonstrated the importance of
+          iterative evaluation. Additional performance
+          measurements and migration validation strengthened
+          my understanding of security trade-offs and
+          provided quantifiable evidence of the application's
+          behavior within the tested environment.
+        </p>
+
+        <h4>Course Outcome Alignment</h4>
+
+        <p>
+          <strong>Course Outcome Three:</strong>
+          Database normalization, relational design,
+          indexing, migration strategies, and performance
+          benchmarking demonstrate the design and evaluation
+          of computing solutions while considering technical
+          trade-offs.
+        </p>
+
+        <p>
+          <strong>Course Outcome Four:</strong>
+          SQLite, SQL aggregation, relational constraints,
+          database transactions, and automated instrumentation
+          testing demonstrate the application of computing
+          techniques and tools that deliver practical value.
+        </p>
+
+        <p>
+          <strong>Course Outcome Five:</strong>
+          Salted password hashing, parameterized queries,
+          account-specific database operations, validation,
+          and security-focused testing demonstrate a
+          security-conscious approach to identifying
+          vulnerabilities and protecting data.
+        </p>
+
+        <h4>Source Code and Documentation</h4>
+
+        <div class="artifact-links">
+
+          <a class="download-link"
+             href="PersonalLibraryTracker_CS499_Original_Source.zip"
+             download>
+            Download Original Source Code (.zip)
+          </a>
+
+          <a class="download-link"
+             href="PersonalLibraryTracker_Enhancement_Three.zip"
+             download>
+            Download Enhanced Source Code (.zip)
+          </a>
+
+          <a class="download-link"
+             href="Enhancement_Three_Narrative.docx"
+             download>
+            Download Enhancement Narrative (.docx)
+          </a>
+
+        </div>
+
+        <p class="artifact-note">
+          The final enhanced source archive contains the
+          cumulative software engineering, algorithms and
+          data structures, and database enhancements,
+          including the additional authentication and
+          migration benchmark completed on December 13, 2026.
+        </p>
+
+        <h4>Database Design and Testing Evidence</h4>
+
+        <p>
+          <strong>Automated Database Test Results</strong>
+        </p>
+
+        <p>
+          All 16 original automated database instrumentation
+          tests passed with no failures or skipped tests.
+        </p>
+
+        <a href="Database_Automated_Test_Results.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_Automated_Test_Results.png"
+               alt="Android Studio showing 16 successful automated database instrumentation tests with no failures."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Final Database Schema</strong>
+        </p>
+
+        <p>
+          The enhanced SQLite database contains separate
+          users, books, and book_formats tables. The books
+          table no longer contains the legacy quantity
+          or book format columns and includes Edition Notes.
+        </p>
+
+        <a href="Database_Final_Schema.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_Final_Schema.png"
+               alt="Android Studio Database Inspector displaying the normalized SQLite database schema and Edition Notes column."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Normalized Book Format Records</strong>
+        </p>
+
+        <p>
+          Multiple owned formats are stored as individual
+          records associated with a single book identifier,
+          demonstrating the one-to-many relationship between
+          books and their owned formats.
+        </p>
+
+        <a href="Database_Normalized_Book_Formats.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_Normalized_Book_Formats.png"
+               alt="SQLite book_formats table showing individual hardcover, paperback, and audiobook records associated with book identifiers."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Secure User Table Schema</strong>
+        </p>
+
+        <p>
+          The user table contains password_hash and
+          password_salt columns rather than the original
+          plaintext password column. Stored authentication
+          values are intentionally excluded from the
+          published evidence.
+        </p>
+
+        <a href="Database_User_Table_Schema.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_User_Table_Schema.png"
+               alt="SQLite users table schema displaying password hash and password salt columns without exposing stored credentials."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Authentication and Migration Test Results</strong>
+        </p>
+
+        <p>
+          The additional automated benchmark completed
+          successfully on December 13, 2026, validating
+          historical migration and authentication behavior.
+        </p>
+
+        <a href="Database_Authentication_Migration_Test_Results.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_Authentication_Migration_Test_Results.png"
+               alt="Android Studio showing the successful authentication and migration benchmark instrumentation test."
+               loading="lazy">
+
+        </a>
+
+        <p>
+          <strong>Authentication and Migration Benchmark Results</strong>
+        </p>
+
+        <p>
+          Android Studio Logcat documents the measured
+          execution times for plaintext authentication,
+          enhanced password authentication, and database
+          migration, along with successful migration
+          validation checks.
+        </p>
+
+        <a href="Database_Authentication_Benchmark_Logcat.png"
+           target="_blank" rel="noopener noreferrer">
+
+          <img class="evidence-image"
+               src="Database_Authentication_Benchmark_Logcat.png"
+               alt="Android Studio Logcat displaying authentication performance measurements and successful database migration validation results."
+               loading="lazy">
+
+        </a>
+
+        <p class="artifact-note">
+          Select any screenshot to view the full-size image.
+        </p>
+
+        <p class="artifact-note">
+          Personal Library Tracker |
+          CS-499 Computer Science Capstone |
+          November–December 2026
+        </p>
+
+      </article>
+
     </section>
 
     <section id="portfolio-development">
@@ -729,13 +1375,25 @@
       <h2>Portfolio Development</h2>
 
       <p>
-        This ePortfolio is being developed throughout the
-        CS-499 Computer Science Capstone course. The software
-        design and engineering and algorithms and data
-        structures enhancements are now available. The
-        database enhancement, accompanying technical
-        narrative, and professional self-assessment
-        will be added as the project progresses.
+        All three technical enhancements of the Personal
+        Library Tracker are now available, including the
+        associated source code, technical narratives, and
+        supporting testing evidence.
+      </p>
+
+      <p>
+        These enhancements collectively demonstrate my
+        development in software design and engineering,
+        algorithms and data structures, relational database
+        management, software testing, performance evaluation,
+        and secure application development.
+      </p>
+
+      <p>
+        The remaining portfolio component is my Professional
+        Self-Assessment, which will reflect on my academic
+        experiences, professional growth, and career goals
+        throughout the Computer Science degree program.
       </p>
 
     </section>
